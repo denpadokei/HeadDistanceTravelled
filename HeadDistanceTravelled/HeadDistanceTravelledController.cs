@@ -1,4 +1,4 @@
-﻿using HeadDistanceTravelled.Databases;
+using HeadDistanceTravelled.Databases;
 using HeadDistanceTravelled.Databases.Interfaces;
 using HeadDistanceTravelled.Jsons;
 using HeadDistanceTravelled.Models;
@@ -207,9 +207,9 @@ namespace HeadDistanceTravelled
                 Distance = this._hmdDistance,
                 CreatedAt = DateTime.Now,
             };
-            var include = EnumUtl.TryGetEnumValue<BeatmapCharacteristic>(this._key.beatmapCharacteristic.characteristicNameLocalizationKey, out var chara);
+            var include = EnumUtl.TryGetEnumValue<HDTBeatmapCharacteristic>(this._key.characteristic.SerializedName(), out var chara);
             var bc = _hDTDatabase.Find<BeatmapCharacteristicText>(x => x.BeatmapCharacteristicEnumValue == chara).FirstOrDefault();
-            var unknownBc = _hDTDatabase.Find<BeatmapCharacteristicText>(x => x.BeatmapCharacteristicEnumValue == BeatmapCharacteristic.UnknownValue).FirstOrDefault();
+            var unknownBc = _hDTDatabase.Find<BeatmapCharacteristicText>(x => x.BeatmapCharacteristicEnumValue == HDTBeatmapCharacteristic.UnknownValue).FirstOrDefault();
             info.BeatmapCharacteristicTextId = include ? bc.ID : unknownBc.ID;
             var inserted = _hDTDatabase.Insert(info);
             Plugin.Log.Info($"Id={info.ID}");

@@ -1,4 +1,4 @@
-﻿using HeadDistanceTravelled.Models;
+using HeadDistanceTravelled.Models;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using System;
@@ -33,7 +33,7 @@ namespace HeadDistanceTravelled.Jsons
         {
 
             try {
-                if (EnumUtl.TryGetEnumValueUserDescription<BeatmapCharacteristic>(base.ReadJson(reader, objectType, existingValue, serializer)?.ToString(), out var val)) {
+                if (EnumUtl.TryGetEnumValueUserDescription<HDTBeatmapCharacteristic>(base.ReadJson(reader, objectType, existingValue, serializer)?.ToString(), out var val)) {
                     return val;
                 }
                 else {

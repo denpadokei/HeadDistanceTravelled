@@ -5,7 +5,7 @@
   "author": "denpadokei",
   "version": "3.0.1",
   "description": "Record HMD and hand distance travelled.",
-  "gameVersion": "1.40.8",
+  "gameVersion": "1.47.0",
   "dependsOn": {
     "BSIPA": "^4.3.5",
     "SiraUtil": "^3.2.0",

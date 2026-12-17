@@ -1,4 +1,4 @@
-﻿using HeadDistanceTravelled.Databases.Interfaces;
+using HeadDistanceTravelled.Databases.Interfaces;
 using HeadDistanceTravelled.Jsons;
 using HeadDistanceTravelled.Models;
 using LiteDB;
@@ -35,8 +35,8 @@ namespace HeadDistanceTravelled.Databases
 
         public void SetDefaultValue()
         {
-            var enumTextEntities = Enum.GetValues(typeof(BeatmapCharacteristic))
-                .OfType<BeatmapCharacteristic>()
+            var enumTextEntities = Enum.GetValues(typeof(HDTBeatmapCharacteristic))
+                .OfType<HDTBeatmapCharacteristic>()
                 .Select(x => new BeatmapCharacteristicText
                 {
                     BeatmapCharacteristicEnumValue = x,
