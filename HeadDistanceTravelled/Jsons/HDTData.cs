@@ -40,7 +40,7 @@ namespace HeadDistanceTravelled.Jsons
             [DefaultValue(null)]
             public string Difficurity { get; set; }
             [JsonConverter(typeof(StringToBeatmapCharacteristicConverter))]
-            [JsonProperty(NullValueHandling = NullValueHandling.Ignore, DefaultValueHandling = DefaultValueHandling.Ignore, Required = Required.Default)]
+            [JsonProperty("BeatmapCharacteristic", NullValueHandling = NullValueHandling.Ignore, DefaultValueHandling = DefaultValueHandling.Ignore, Required = Required.Default)]
             [DefaultValue(typeof(HDTBeatmapCharacteristic?), null)]
             public HDTBeatmapCharacteristic? HDTBeatmapCharacteristic { get; set; }
             public float Distance { get; set; }
