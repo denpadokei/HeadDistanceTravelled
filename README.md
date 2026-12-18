@@ -29,7 +29,7 @@ HMD と左右の手の移動距離をプレイ中に記録し、ゲーム中の�
 
 1. Beat Saber を 1.47.0 に合わせる (BSManager などのバージョン管理ツールを推奨)
 2. BSIPA と上記の依存 MOD をインストールする
-3. [Releases](https://github.com/denpadokei/HeadDistanceTravelled/releases) から `HeadDistanceTravelled-3.0.1-bs1.47.0.zip` をダウンロードし、`Plugins` と `Libs` フォルダをゲームフォルダへ上書きコピーする
+3. [Releases](https://github.com/denpadokei/HeadDistanceTravelled/releases) から `HeadDistanceTravelled-4.0.0-bs1.47.0.zip` をダウンロードし、`Plugins` と `Libs` フォルダをゲームフォルダへ上書きコピーする
 
 zip には `Plugins/HeadDistanceTravelled.dll`、`Plugins/System.Buffers.manifest`、`Libs/System.Buffers.dll` が含まれます。
 
