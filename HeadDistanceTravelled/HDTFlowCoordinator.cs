@@ -38,6 +38,10 @@ namespace HeadDistanceTravelled
             if (!_database.AnyBeatmapCharacteristic()) {
                 SaveDataConvert.Upgrade(_database);
             }
+            else {
+                // 既存 DB にも後から追加した特性の行を補う。
+                _database.SetDefaultValue();
+            }
         }
 
         public void OnDestroy()

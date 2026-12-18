@@ -24,7 +24,11 @@ namespace HeadDistanceTravelled.Jsons
         [Description(nameof(Lawless))]
         Lawless,
         [Description(nameof(Lightshow))]
-        Lightshow
+        Lightshow,
+        [Description("NoArrows")]
+        LEVEL_NO_ARROWS,
+        [Description("Legacy")]
+        LEVEL_LEGACY
     }
 
     [Obsolete]

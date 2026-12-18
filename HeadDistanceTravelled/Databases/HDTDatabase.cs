@@ -35,19 +35,29 @@ namespace HeadDistanceTravelled.Databases
 
         public void SetDefaultValue()
         {
+            var collections = _liteDatabase.GetCollection<BeatmapCharacteristicText>(nameof(BeatmapCharacteristicText));
+            collections.EnsureIndex(x => x.BeatmapCharacteristicEnumValue, true);
+
+            // 既存 DB にも後から追加した enum メンバーの行だけを補う。
+            var existingValues = new HashSet<HDTBeatmapCharacteristic>(
+                collections.FindAll().Select(x => x.BeatmapCharacteristicEnumValue));
             var enumTextEntities = Enum.GetValues(typeof(HDTBeatmapCharacteristic))
                 .OfType<HDTBeatmapCharacteristic>()
+                .Where(x => !existingValues.Contains(x))
                 .Select(x => new BeatmapCharacteristicText
                 {
                     BeatmapCharacteristicEnumValue = x,
                     Key = x.ToString(),
                     DisplayName = x.GetDescription()
-                });
-            var collections = _liteDatabase.GetCollection<BeatmapCharacteristicText>(nameof(BeatmapCharacteristicText));
+                })
+                .ToList();
+            if (enumTextEntities.Count == 0) {
+                return;
+            }
+
             _liteDatabase.BeginTrans();
             foreach (var beatmapChara in enumTextEntities) {
                 try {
-                    collections.EnsureIndex(x => x.BeatmapCharacteristicEnumValue, true);
                     collections.Insert(beatmapChara);
                 }
                 catch (Exception e) {
