@@ -1,4 +1,4 @@
-﻿using HeadDistanceTravelled.Models;
+using HeadDistanceTravelled.Models;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using System;
@@ -31,18 +31,32 @@ namespace HeadDistanceTravelled.Jsons
 
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
         {
-
-            try {
-                if (EnumUtl.TryGetEnumValueUserDescription<BeatmapCharacteristic>(base.ReadJson(reader, objectType, existingValue, serializer)?.ToString(), out var val)) {
-                    return val;
-                }
-                else {
+            if (reader.TokenType == JsonToken.String) {
+                var text = reader.Value?.ToString();
+                if (string.IsNullOrEmpty(text)) {
                     return null;
                 }
-            }
-            catch (JsonSerializationException) {
+                if (EnumUtl.TryGetEnumValueUserDescription<HDTBeatmapCharacteristic>(text, out var val)) {
+                    return val;
+                }
+                if (EnumUtl.TryGetEnumValue<HDTBeatmapCharacteristic>(text, out val)) {
+                    return val;
+                }
                 return null;
             }
+            if (reader.TokenType == JsonToken.Integer) {
+                try {
+                    int intValue = Convert.ToInt32(reader.Value);
+                    if (Enum.IsDefined(typeof(HDTBeatmapCharacteristic), intValue)) {
+                        return (HDTBeatmapCharacteristic)intValue;
+                    }
+                }
+                catch (Exception) {
+                    return null;
+                }
+                return null;
+            }
+            return null;
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace HeadDistanceTravelled.Jsons
 {
-    public enum BeatmapCharacteristic
+    public enum HDTBeatmapCharacteristic
     {
         [Description(null)]
         UnknownValue = -1,
@@ -24,7 +24,11 @@ namespace HeadDistanceTravelled.Jsons
         [Description(nameof(Lawless))]
         Lawless,
         [Description(nameof(Lightshow))]
-        Lightshow
+        Lightshow,
+        [Description("NoArrows")]
+        LEVEL_NO_ARROWS,
+        [Description("Legacy")]
+        LEVEL_LEGACY
     }
 
     [Obsolete]
@@ -40,21 +44,21 @@ namespace HeadDistanceTravelled.Jsons
             [DefaultValue(null)]
             public string Difficurity { get; set; }
             [JsonConverter(typeof(StringToBeatmapCharacteristicConverter))]
-            [JsonProperty(NullValueHandling = NullValueHandling.Ignore, DefaultValueHandling = DefaultValueHandling.Ignore, Required = Required.Default)]
-            [DefaultValue(typeof(BeatmapCharacteristic?), null)]
-            public BeatmapCharacteristic? BeatmapCharacteristic { get; set; }
+            [JsonProperty("BeatmapCharacteristic", NullValueHandling = NullValueHandling.Ignore, DefaultValueHandling = DefaultValueHandling.Ignore, Required = Required.Default)]
+            [DefaultValue(typeof(HDTBeatmapCharacteristic?), null)]
+            public HDTBeatmapCharacteristic? HDTBeatmapCharacteristic { get; set; }
             public float Distance { get; set; }
             public DateTime CreatedAt { get; set; }
             public BeatmapResult()
             {
 
             }
-            public BeatmapResult(string levelID, string songName, string diff, BeatmapCharacteristic? beatmapChara, float Distance, DateTime now)
+            public BeatmapResult(string levelID, string songName, string diff, HDTBeatmapCharacteristic? beatmapChara, float Distance, DateTime now)
             {
                 this.LevelID = levelID;
                 this.SongName = songName;
                 this.Difficurity = diff;
-                this.BeatmapCharacteristic = beatmapChara;
+                this.HDTBeatmapCharacteristic = beatmapChara;
                 this.Distance = Distance;
                 this.CreatedAt = now;
             }

@@ -1,4 +1,4 @@
-﻿using HeadDistanceTravelled.Databases;
+using HeadDistanceTravelled.Databases;
 using HeadDistanceTravelled.Databases.Interfaces;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,12 +22,12 @@ namespace HeadDistanceTravelled.Jsons
                     SongName = item.SongName,
                     CreatedAt = item.CreatedAt,
                 };
-                if (item.BeatmapCharacteristic != null) {
-                    var charaText = db.Find<BeatmapCharacteristicText>(x => x.BeatmapCharacteristicEnumValue == item.BeatmapCharacteristic.Value).FirstOrDefault();
+                if (item.HDTBeatmapCharacteristic != null) {
+                    var charaText = db.Find<BeatmapCharacteristicText>(x => x.BeatmapCharacteristicEnumValue == item.HDTBeatmapCharacteristic.Value).FirstOrDefault();
                     entity.BeatmapCharacteristicTextId = charaText?.ID ?? -1;
                 }
                 else {
-                    entity.BeatmapCharacteristicTextId = db.Find<BeatmapCharacteristicText>(x => x.BeatmapCharacteristicEnumValue == BeatmapCharacteristic.UnknownValue).FirstOrDefault()?.ID ?? 0;
+                    entity.BeatmapCharacteristicTextId = db.Find<BeatmapCharacteristicText>(x => x.BeatmapCharacteristicEnumValue == HDTBeatmapCharacteristic.UnknownValue).FirstOrDefault()?.ID ?? 0;
                 }
                 if (!string.IsNullOrEmpty(item.Difficurity)) {
                     entity.Difficurity = item.Difficurity;

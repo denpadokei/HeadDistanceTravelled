@@ -1,11 +1,11 @@
-﻿{
+{
   "$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
   "id": "System.Buffers",
   "name": "System.Buffers",
   "author": "Microsoft",
   "version": "4.6.0",
   "description": "",
-  "gameVersion": "1.40.8",
+  "gameVersion": "1.47.0",
   "files": [
     "Libs/System.Buffers.dll"
   ]
